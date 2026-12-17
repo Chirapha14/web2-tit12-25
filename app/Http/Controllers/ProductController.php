@@ -30,4 +30,25 @@ class ProductController extends Controller
         return redirect()->route('products.index');
     }
 
+    public function edit(Product $products){
+        return view('products.edit', compact('products'));
+    }
+
+    public function update(Request $request, Product $products){
+        $products->update([
+            'name' => $request->name,
+            'price' => $request->price,
+            'desc' => $request->desc,
+            'image' => $request->image,
+        ]);
+
+        return redirect()->route('products.index');
+    }
+
+    public function delete(Product $product){
+
+        $product->delete();
+
+        return redirect()->route('products.index');                                                          
+    }
 }
