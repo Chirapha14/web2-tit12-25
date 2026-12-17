@@ -8,12 +8,48 @@
         /* ฟอนต์ไทยอ่านง่ายๆ สไตล์ร้านอาหาร */
         @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
 
+        body {
+            font-family: 'Prompt', sans-serif;
+            color: #292524;
+        }
+
+        /* ตกแต่งลิงก์ด้านบน เช่น "หน้าแรก" และ "เพิ่มสินค้า" ให้เป็นปุ่มสีเหลืองอ่านง่าย */
+        a[href*="create"],
+        a:not(.menu-wrapper td a):not([href*="edit"]):not([href*="delete"]) {
+            display: inline-block;
+            padding: 9px 18px;
+            background-color: #FEF08A;
+            color: #451A03 !important;
+            text-decoration: none;
+            font-family: 'Prompt', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 2px solid #EAB308;
+            box-shadow: 0 3px 8px rgba(202, 138, 4, 0.18);
+            margin: 6px 4px;
+            transition: all 0.2s ease;
+        }
+
+        a[href*="create"]:hover,
+        a:not(.menu-wrapper td a):not([href*="edit"]):not([href*="delete"]):hover {
+            background-color: #FACC15;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(202, 138, 4, 0.28);
+        }
+
+        /* ปุ่ม "เพิ่มสินค้า" เน้นสีเหลืองทองชัดขึ้นอีกนิด */
+        a[href*="create"] {
+            background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+            font-weight: 700;
+        }
+
         .menu-wrapper {
             font-family: 'Prompt', sans-serif;
             background-color: #FFFDF0; /* พื้นหลังสีครีมอ่อนอมเหลือง สบายตา */
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.1);
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.12);
             max-width: 1200px;
             margin: 20px auto;
             border: 3px solid #FDE047; /* ขอบสีเหลืองสดใส */
@@ -57,7 +93,7 @@
         /* แถวข้อมูล */
         .menu-wrapper td {
             padding: 14px 12px;
-            color: #292524; /* สีเทาเข้มเกือบดำ อ่านง่ายสุดๆ */
+            color: #1C1917; /* สีเข้มเกือบดำ อ่านง่ายสุดๆ */
             border: 1px solid #FEF08A;
             text-align: center;
             vertical-align: middle;
@@ -78,14 +114,14 @@
         /* เน้นคอลัมน์ชื่ออาหาร (คอลัมน์ที่ 2) */
         .menu-wrapper td:nth-child(2) {
             font-weight: 600;
-            color: #713F12;
+            color: #451A03;
             font-size: 16px;
         }
 
         /* เน้นคอลัมน์ราคา (คอลัมน์ที่ 3) */
         .menu-wrapper td:nth-child(3) {
             font-weight: 700;
-            color: #B45309; /* สีส้มน้ำตาลเข้ม ดูเป็นราคาอาหาร */
+            color: #92400E; /* สีน้ำตาลทองเข้ม อ่านง่าย */
             font-size: 17px;
         }
 
@@ -94,7 +130,7 @@
             text-align: left;
             max-width: 250px;
             line-height: 1.5;
-            color: #44403C;
+            color: #292524;
         }
 
         /* ตกแต่งรูปภาพอาหาร */
@@ -122,27 +158,28 @@
             transition: all 0.2s ease;
         }
 
-        /* ปุ่มแก้ไข (ลิงก์ตัวแรก) */
+        /* ปุ่มแก้ไข (ลิงก์ตัวแรก) โทนเหลืองทอง ตัวหนังสือน้ำตาลเข้มอ่านง่าย */
         .menu-wrapper td a:first-child {
-            background-color: #F59E0B; /* สีเหลืองอมส้ม */
-            color: #FFFFFF;
-            box-shadow: 0 2px 5px rgba(245, 158, 11, 0.3);
+            background-color: #FACC15;
+            color: #451A03;
+            border: 1.5px solid #CA8A04;
+            box-shadow: 0 2px 5px rgba(202, 138, 4, 0.25);
         }
 
         .menu-wrapper td a:first-child:hover {
-            background-color: #D97706;
+            background-color: #EAB308;
             transform: translateY(-2px);
         }
 
         /* ปุ่มลบ (ลิงก์ตัวที่สอง) */
         .menu-wrapper td a:last-child {
-            background-color: #EF4444; /* สีแดงสด */
+            background-color: #DC2626;
             color: #FFFFFF;
-            box-shadow: 0 2px 5px rgba(239, 68, 68, 0.3);
+            box-shadow: 0 2px 5px rgba(220, 38, 38, 0.25);
         }
 
         .menu-wrapper td a:last-child:hover {
-            background-color: #DC2626;
+            background-color: #B91C1C;
             transform: translateY(-2px);
         }
     </style>
@@ -177,5 +214,6 @@
                 </tr>
             @endforeach
         </table>
+    </div>
 
-    @endsection
+@endsection
